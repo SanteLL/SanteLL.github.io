@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>@lisaandfriends</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+      text-align: center;
+      flex-direction: column;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin: 0;
+    }
+
+    p {
+      font-size: 1.5rem;
+      margin-top: 1rem;
+      font-style: italic;
+    }
+
+    .reason {
+      margin-top: 0.5rem;
+      font-weight: bold;
+      color: #ffeb3b;
+    }
+  </style>
+</head>
+<body>
+  <h1>@lisaandfriends</h1>
+  <p>Por esta y <span class="reason" id="reason">mil razones</span></p>
+
+  <script>
+    const reasons = [
+      "porque siempre me hace reír",
+      "porque tiene un corazón enorme",
+      "porque sabe escuchar",
+      "porque hace memes épicos",
+      "porque comparte sus secretos",
+      "porque me da energía positiva",
+      "porque siempre me apoya",
+      "porque tiene un estilo único",
+      "porque me hace sentir especial",
+      "porque cada día es una aventura con ella",
+      "porque sabe mis canciones favoritas",
+      "porque sus abrazos curan todo",
+      "porque me entiende sin hablar",
+      "porque es increíblemente creativa",
+      "porque siempre tiene algo divertido que decir"
+    ];
+
+    function getRandomReason() {
+      const index = Math.floor(Math.random() * reasons.length);
+      return reasons[index];
+    }
+
+    const reasonElement = document.getElementById('reason');
+    reasonElement.textContent = getRandomReason();
+
+    // Cambiar la razón cada 3 segundos
+    setInterval(() => {
+      reasonElement.textContent = getRandomReason();
+    }, 3000);
+  </script>
+</body>
+</html>
